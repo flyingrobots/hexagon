@@ -1,0 +1,43 @@
+name: Documentation
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check local inline links and the six Law mappings
+        shell: ruby {0}
+        run: |
+          adr = "docs/adr/0001-ast-enforcement.md"
+          ["README.md", "docs/README.md"].each do |index|
+            target = File.expand_path(adr)
+            links = File.read(index).scan(/\]\(([^)]+)\)/).flatten
+            unless links.any? { |path| File.expand_path(path, File.dirname(index)) == target }
+              abort "#{index} must link directly to #{adr}"
+            end
+          end
+
+          Dir.glob(["README.md", "docs/**/*.md"]).each do |file|
+            File.foreach(file).with_index(1) do |line, number|
+              line.scan(/\]\(([^)]+)\)/).flatten.each do |link|
+                next if link.match?(%r{\A(?:https?://|#)})
+                path = File.expand_path(link.split("#", 2).first, File.dirname(file))
+                unless path.start_with?(Dir.pwd + "/") && File.file?(path)
+                  abort "#{file} line #{number} has a broken local link to #{link}"
+                end
+              end
+            end
+          end
+
+          laws = File.read(adr).scan(/^\| ([IV]+) \| [^|\n]+ \| [^|\n]+ \|$/).flatten
+          abort "Expected six law mappings in #{adr}" unless laws == %w[I II III IV V VI]
