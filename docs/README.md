@@ -8,6 +8,8 @@ visibility: public
 
 # HEXAGON documentation
 
+The [architecture facts v1 reference](topics/architecture-facts/README.md) shows how to record and replay imports from Rust and TypeScript.
+
 Use the [six laws and manual checks](../README.md) to assess a project today.
 
 ## Rule catalog
