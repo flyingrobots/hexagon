@@ -89,16 +89,20 @@ _Listing 2. Valid unresolved alias. No edge exists in the recorded evidence and 
 
 Apply the rule only to observations matching the requested revision and set of domain files. Ignore sources outside that scope. A missing required source, a skipped file or an incomplete scan leaves a gap. A skipped file has `partial` coverage and an empty `imports` array. Only `complete` coverage with an empty array establishes that the file has no direct imports.
 
-| Evidence for an applicable rule | Result | Coverage |
+Source coverage describes extraction. Rule coverage also requires enough evidence to classify each relevant import under the chosen policy. A missing or ambiguous layer for either endpoint leaves a rule evidence gap even when the source is complete. Preserve the source record unchanged. Reject invalid policies separately.
+
+| Evidence for an applicable rule | Result | Rule coverage |
 | --- | --- | --- |
-| Forbidden edge, all required sources complete | `failed` | `complete` |
+| Forbidden edge, all required sources complete and no gaps | `failed` | `complete` |
 | Forbidden edge and any gap | `failed` | `partial` |
 | No known forbidden edge and any gap | `unknown` | `partial` |
-| No forbidden edge, all required sources complete | `passed` | `complete` |
+| No forbidden edge, all required sources complete and no gaps | `passed` | `complete` |
 
 _Table 2. Replay outcomes for the direct import rule. A gap limits what can pass while preserving demonstrated violations._
 
-For example, request both paths in Listing 1 and omit the TypeScript source from the record. The Rust edge still proves a violation. Report `failed` with `partial` coverage, following [Decision 0001](../../adr/0001-ast-enforcement.md).
+Consider Listing 1 under a different policy that recognizes only `src/adapter/**` as the adapter layer. The resolved targets under `src/adapters/` remain unclassified. Both sources are complete, yet the rule result is `unknown` with `partial` coverage. If the policy also classifies just the Rust target as an adapter, the result becomes `failed` with `partial` coverage. Classifying both targets as adapters yields `failed` with `complete` coverage.
+
+Alternatively, request both paths in Listing 1 and omit the TypeScript source from the record. The Rust edge still proves a violation. Report `failed` with `partial` coverage, following [Decision 0001](../../adr/0001-ast-enforcement.md).
 
 ## Unsupported version
 
