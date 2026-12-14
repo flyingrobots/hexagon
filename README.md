@@ -99,6 +99,11 @@ the assessment.
 A successful fixture establishes what happened for that case. State the
 limits of the assessment when publishing the result.
 
+## Automated checks
+
+Today the checks above are manual. [The enforcement decision](docs/adr/0001-ast-enforcement.md)
+describes the planned analyzer and the limits of its findings.
+
 ## Origin and changes
 
 This edition adapts [section 4 of Axio's ratified founding design][origin]
