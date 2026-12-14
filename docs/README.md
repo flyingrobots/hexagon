@@ -10,5 +10,9 @@ visibility: public
 
 Use the [six laws and manual checks](../README.md) to assess a project today.
 
+## Rule catalog
+
+Use the [Law IV rule catalog](topics/rule-catalog/README.md) to classify direct imports and recognize gaps in the evidence.
+
 [Decision 0001](adr/0001-ast-enforcement.md) defines the planned analyzer,
 the evidence it can produce and the responsibilities of other tools.
