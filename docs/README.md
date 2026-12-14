@@ -12,3 +12,7 @@ Use the [six laws and manual checks](../README.md) to assess a project today.
 
 [Decision 0001](adr/0001-ast-enforcement.md) defines the planned analyzer,
 the evidence it can produce and the responsibilities of other tools.
+
+## Project policy
+
+Use the [version 1 project policy](topics/project-policy/README.md) to assign files to layers and forbid import directions.
